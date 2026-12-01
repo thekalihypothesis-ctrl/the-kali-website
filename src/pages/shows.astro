@@ -1,4 +1,358 @@
 ---
-import CaseFileLayout from '../layouts/CaseFileLayout.astro';
+import Analytics from '../components/Analytics.astro';
+import { showDescriptions } from '../data/shows.js';
+import '../styles/komika-font.css';
 ---
-<CaseFileLayout id="shows" />
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shows · The Kali Hypothesis</title>
+    <Analytics />
+  </head>
+  <body>
+    <main class="theatre">
+      <header class="theatre-header">
+        <a class="office-link" href="/" aria-label="Back to the office" title="Back to the office">
+          <img src="/assets/brand/logo.png" alt="" width="341" height="233" />
+        </a>
+        <h1 class="marquee">Shows</h1>
+      </header>
+      <div class="stage" data-stage>
+        <button class="cue" type="button" aria-controls="show-programme" aria-expanded="false" hidden>
+          Open the curtain
+        </button>
+        <div class="proscenium">
+          <article class="programme" id="show-programme" aria-label="Show programme" tabindex="0">
+            <h2>Part 1 · Helix Core</h2>
+            <p>{showDescriptions[0]}</p>
+            <p>{showDescriptions[1]}</p>
+            <h2>Part 2 · ARG+</h2>
+            <p>{showDescriptions[2]}</p>
+          </article>
+          <div class="curtain-sprite" aria-hidden="true">
+            {['left', 'right'].map(side => (
+              <div class={`curtain curtain--${side}`}>
+                <svg class="folds" viewBox="0 0 100 100" preserveAspectRatio="none">
+                  <use class="folds-closed" href="#folds-closed" />
+                  <use class="folds-open" href="#folds-open" />
+                </svg>
+                <span class="tie"></span>
+              </div>
+            ))}
+            <svg class="swags" viewBox="0 0 900 120" preserveAspectRatio="none">
+              <defs>
+                <g id="folds-closed">
+                  <path fill="#080808" d="M0 0H9Q15 38 6 100H0ZM20 0H29Q23 49 30 100H18Q26 53 20 0ZM43 0H53Q61 47 49 100H39Q50 43 43 0ZM68 0H75Q68 45 79 100H65Q74 49 68 0ZM90 0H100V100H93Q96 46 90 0Z" />
+                  <path fill="#bdbdbd" d="M13 6Q20 45 10 93Q16 45 13 6ZM34 8Q41 48 32 90Q37 46 34 8ZM58 4Q66 46 56 94Q61 47 58 4ZM82 10Q89 51 84 93Q85 47 82 10Z" />
+                  <path fill="#272727" d="M15 22Q22 55 12 84Q18 48 15 22ZM54 29Q58 56 51 80Q55 53 54 29ZM80 41Q85 68 80 87Q82 64 80 41Z" />
+                </g>
+                <g id="folds-open">
+                  <path fill="#080808" d="M0 0H9Q4 39 3 62Q7 84 5 100H0ZM17 0H25Q21 38 6 62Q10 85 10 100H6Q7 83 4 62Q13 35 17 0ZM34 0H44Q34 41 8 62Q15 83 16 100H12Q12 81 6 62Q25 39 34 0ZM55 0H64Q48 43 12 59Q41 35 55 0Z" />
+                  <path fill="#bdbdbd" d="M12 5Q15 35 5 55Q11 31 12 5ZM29 5Q25 37 10 55Q21 34 29 5ZM49 5Q39 37 17 50Q34 34 49 5ZM6 66Q11 80 9 94Q9 82 6 66ZM10 67Q17 84 17 95Q14 81 10 67Z" />
+                  <path fill="#252525" d="M11 35Q9 51 5 58Q7 48 11 35ZM40 29Q30 47 16 54Q26 46 40 29ZM5 73Q8 84 6 97Q6 83 5 73Z" />
+                  <path d="M11 55l3 1m-5 1 3 1m-5 1 3 1m-4 5 3 1m-3 1 4 1m-3 1 4 1" fill="none" stroke="#111" stroke-width=".55" vector-effect="non-scaling-stroke" />
+                </g>
+                <g id="swag">
+                  <path d="M0 0H300C245 146 56 141 0 0Z" fill="#fff" stroke="#0a0a0a" stroke-width="5" />
+                  <path d="M0 0H300C239 37 62 34 0 0ZM6 8C92 86 216 82 294 8C232 97 71 96 6 8ZM19 33C94 131 217 124 280 36C221 131 81 135 19 33Z" fill="#101010" />
+                  <path d="M52 36C118 66 191 65 246 35M72 74C129 103 186 102 228 72" fill="none" stroke="#777" stroke-width="1.5" />
+                </g>
+              </defs>
+              <use href="#swag" />
+              <use href="#swag" x="300" />
+              <use href="#swag" x="600" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script>
+      const stage = document.querySelector<HTMLElement>('[data-stage]');
+      const cue = stage?.querySelector<HTMLButtonElement>('.cue');
+      const programme = stage?.querySelector<HTMLElement>('#show-programme');
+
+      if (stage && cue && programme) {
+        stage.dataset.curtain = 'closed';
+        programme.inert = true;
+        cue.hidden = false;
+
+        cue.addEventListener('click', () => {
+          const opening = stage.dataset.curtain === 'closed';
+          stage.dataset.curtain = opening ? 'open' : 'closed';
+          programme.inert = !opening;
+          cue.setAttribute('aria-expanded', String(opening));
+          cue.textContent = opening ? 'Close the curtain' : 'Open the curtain';
+        });
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  body {
+    margin: 0;
+    background: #0a0a0a;
+    color: #f7f7f7;
+    font-family: system-ui, sans-serif;
+  }
+
+  .theatre {
+    width: min(68rem, calc(100% - 2rem));
+    margin-inline: auto;
+    padding-block: 0.45rem 0.7rem;
+  }
+
+  .theatre:has([data-curtain]) {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100svh;
+  }
+
+  .theatre-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .office-link {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    min-height: 44px;
+  }
+
+  .office-link img {
+    display: block;
+    width: clamp(3.75rem, 10svh, 6rem);
+    height: auto;
+  }
+
+  .marquee {
+    padding: 0.15rem clamp(0.7rem, 4vw, 2rem);
+    width: fit-content;
+    border: 3px solid #111;
+    outline: 1px solid #f7f7f7;
+    background: #fff;
+    color: #080808;
+    text-align: center;
+    transform: rotate(-1.25deg);
+  }
+
+  h1, h2, .cue {
+    font-family: 'Komika Hand', Georgia, serif;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.4rem, min(6vw, 5svh), 2.75rem);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .stage {
+    position: relative;
+    padding: clamp(0.35rem, 1.5vw, 0.85rem);
+    border: 2px solid #111;
+    outline: 1px solid #fff;
+    background: #fff;
+    box-shadow: 0.28rem 0.28rem 0 #555;
+  }
+
+  .stage[data-curtain] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .cue {
+    position: relative;
+    z-index: 2;
+    display: block;
+    min-height: 44px;
+    margin: 0 auto 0.65rem;
+    padding: 0.5rem 1rem;
+    border: 2px solid #0a0a0a;
+    background: #f7f7f7;
+    color: #0a0a0a;
+    box-shadow: 0.2rem 0.2rem 0 #111;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .cue[hidden] {
+    display: none;
+  }
+
+  .cue:hover {
+    background: #ddd;
+  }
+
+  :is(.cue, .office-link, .programme):focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+    box-shadow: 0 0 0 4px #111;
+  }
+
+  .proscenium {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(0.85rem, 5vw, 3rem);
+    border: 2px solid #0a0a0a;
+    background: #050505;
+  }
+
+  .proscenium::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: clamp(1.5rem, 7vw, 5rem);
+    background:
+      linear-gradient(135deg, transparent 49%, #fff 50% 51%, transparent 52%) left bottom / 12% 100% no-repeat,
+      linear-gradient(45deg, transparent 49%, #fff 50% 51%, transparent 52%) right bottom / 12% 100% no-repeat,
+      linear-gradient(#fff, #fff) center top / 80% 2px no-repeat;
+    pointer-events: none;
+  }
+
+  [data-curtain] .proscenium {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    padding-block: clamp(2rem, min(13vw, 17svh), 8rem) clamp(0.55rem, 2svh, 1.25rem);
+    padding-inline: 13%;
+  }
+
+  .programme {
+    position: relative;
+    box-sizing: border-box;
+    max-width: 42rem;
+    margin-inline: auto;
+    padding: clamp(1rem, 4vw, 2.5rem);
+    border: 2px solid #0a0a0a;
+    background: #f7f7f7;
+    color: #141414;
+    box-shadow: 0.3rem 0.3rem 0 #777;
+  }
+
+  [data-curtain] .programme {
+    align-self: start;
+    max-height: 100%;
+    overflow: auto;
+  }
+
+  /* The curtain sprite sits over the programme while shut. Once it is
+     drawn back the programme moves in front, so the folds never cover the
+     text; the delay lets the curtain clear the middle first. */
+  [data-curtain] .curtain-sprite {
+    z-index: 1;
+  }
+
+  [data-curtain] .programme {
+    z-index: 0;
+    transition: z-index 0s;
+  }
+
+  [data-curtain='open'] .programme {
+    z-index: 2;
+    transition: z-index 0s 450ms;
+  }
+
+  h2 {
+    margin: 0 0 0.65rem;
+    color: #0a0a0a;
+    font-size: clamp(1.15rem, 3.5vw, 1.65rem);
+  }
+
+  p {
+    margin: 0 0 0.9rem;
+    line-height: 1.65;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  .curtain-sprite {
+    display: none;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  [data-curtain] .curtain-sprite {
+    display: block;
+  }
+
+  .curtain {
+    position: absolute;
+    left: 0;
+    inset-block: 0;
+    inline-size: 50%;
+    clip-path: polygon(0 0, 100% 0, 100% 12%, 100% 24%, 100% 36%, 100% 48%, 100% 57%, 100% 62%, 100% 70%, 100% 83%, 100% 97%, 100% 100%, 0 100%);
+    transition: clip-path 850ms cubic-bezier(0.65, 0, 0.25, 1);
+    background: #fcfcfc;
+    box-shadow: inset 0 -2px 0 #111;
+  }
+
+  .folds {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .folds-open, .folds-closed {
+    transition: opacity 540ms ease-in-out;
+  }
+
+  .folds-open, [data-curtain='open'] .folds-closed {
+    opacity: 0;
+  }
+
+  [data-curtain='open'] .folds-open {
+    opacity: 1;
+  }
+
+  .curtain--right {
+    left: auto;
+    right: 0;
+    transform: scaleX(-1);
+  }
+
+  [data-curtain='open'] .curtain {
+    clip-path: polygon(0 0, 69% 0, 61% 12%, 51% 24%, 39% 36%, 26% 48%, 15% 57%, 9% 62%, 12% 70%, 16% 83%, 21% 97%, 14% 100%, 0 100%);
+  }
+
+  .swags {
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    height: clamp(1.75rem, min(12vw, 16svh), 7.5rem);
+  }
+
+  .tie {
+    position: absolute;
+    inset: 59% auto auto 0;
+    width: 17%;
+    height: 0.4rem;
+    border-block: 1px solid #111;
+    border-radius: 50%;
+    background: repeating-linear-gradient(115deg, #fff 0 3px, #111 3px 5px);
+    transform: rotate(18deg);
+    opacity: 0;
+    transition: opacity 180ms;
+  }
+
+  [data-curtain='open'] .tie {
+    opacity: 1;
+    transition-delay: 600ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-curtain] :is(.curtain, .tie, .folds-open, .folds-closed) {
+      transition: none;
+    }
+  }
+</style>

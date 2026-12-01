@@ -3,11 +3,11 @@ import MainLayout from './MainLayout.astro';
 import CabinetNav from '../components/CabinetNav.astro';
 import { hotspots } from '../data/hotspots.js';
 
-// Shared shell for the About / Story / Shows / Collectibles pages.
+// Shared shell for the office note pages.
 // Content comes from the same hotspots.js entry as the office popup,
 // so direct links and the popup never drift apart.
 interface Props {
-  id: 'about' | 'story' | 'shows' | 'collectibles';
+  id: 'about' | 'story' | 'collectibles';
 }
 const { id } = Astro.props;
 const { note } = hotspots.find((spot) => spot.id === id);

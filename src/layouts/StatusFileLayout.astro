@@ -1,0 +1,92 @@
+---
+import Analytics from '../components/Analytics.astro';
+import '../styles/komika-font.css';
+
+interface Props {
+  title: string;
+  status: string;
+}
+
+const { title, status } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} · The Kali Hypothesis</title>
+    <Analytics />
+  </head>
+  <body>
+    <main>
+      <a class="back-link" href="/">&larr; Back to the office</a>
+      <article class="file">
+        <h1>{title}</h1>
+        <p class="status">{status}</p>
+        <p class="message"><slot /></p>
+      </article>
+    </main>
+  </body>
+</html>
+
+<style>
+  body {
+    margin: 0;
+    background: #161310;
+    color: #f5ede0;
+    font-family: system-ui, sans-serif;
+  }
+
+  main {
+    max-width: 49rem;
+    margin-inline: auto;
+    padding: clamp(1.25rem, 5vw, 4rem);
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 1.75rem;
+    color: inherit;
+    text-underline-offset: 0.25em;
+  }
+
+  .back-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  .file {
+    padding: clamp(1.25rem, 5vw, 3rem);
+    border: 1px solid #baa381;
+    border-top: 0.65rem solid #b89769;
+    background: #f5ead7;
+    color: #251c16;
+    box-shadow: 0.4rem 0.45rem 0 #070605;
+  }
+
+  h1 {
+    margin: 0;
+    padding-bottom: 0.75em;
+    border-bottom: 1px solid #a98f6d;
+    font: 700 clamp(1.65rem, 5vw, 3rem) / 1.2 'Komika Hand', Georgia, serif;
+    overflow-wrap: anywhere;
+  }
+
+  .status {
+    display: inline-block;
+    margin: 1.5rem 0 0;
+    padding: 0.3em 0.65em;
+    border: 2px solid currentColor;
+    color: #782d25;
+    font: 700 0.9rem / 1.4 'Komika Hand', Georgia, serif;
+    text-transform: uppercase;
+  }
+
+  .message {
+    margin: 0.8rem 0 0;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+</style>
