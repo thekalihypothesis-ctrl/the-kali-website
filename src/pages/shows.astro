@@ -1,6 +1,6 @@
 ---
 import Analytics from '../components/Analytics.astro';
-import { showDescriptions } from '../data/shows.js';
+import { showSections } from '../data/shows.js';
 import '../styles/komika-font.css';
 
 // Each frame redraws the same pleats as the leading edge gathers at the tie.
@@ -65,11 +65,12 @@ const curtainFrames = Array.from({ length: frameCount }, (_, frame) => {
         </button>
         <div class="proscenium">
           <article class="programme" id="show-programme" aria-label="Show programme" tabindex="0">
-            <h2>Part 1 · Helix Core</h2>
-            <p>{showDescriptions[0]}</p>
-            <p>{showDescriptions[1]}</p>
-            <h2>Part 2 · ARG+</h2>
-            <p>{showDescriptions[2]}</p>
+            {showSections.map(({ title, paragraphs }) => (
+              <section>
+                <h2>{title}</h2>
+                {paragraphs.map((text) => <p>{text}</p>)}
+              </section>
+            ))}
           </article>
           <div class="curtain-sprite" aria-hidden="true">
             {['left', 'right'].map(side => (
@@ -276,6 +277,7 @@ const curtainFrames = Array.from({ length: frameCount }, (_, frame) => {
 
   .programme {
     position: relative;
+    font-family: 'Komika Hand', Georgia, serif;
     box-sizing: border-box;
     max-width: 42rem;
     margin-inline: auto;
@@ -317,6 +319,10 @@ const curtainFrames = Array.from({ length: frameCount }, (_, frame) => {
 
   p:last-child {
     margin-bottom: 0;
+  }
+
+  section + section {
+    margin-top: 1.5rem;
   }
 
   .curtain-sprite {
